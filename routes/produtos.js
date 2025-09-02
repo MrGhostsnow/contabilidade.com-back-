@@ -6,7 +6,6 @@ const db = require("../database/db");
 router.post("/", (req, res) => {
   const { nome, preco, estoque } = req.body;
 
-  // Validação mínima
   if (!nome || !preco) {
     return res.status(400).json({ error: "Nome e preço são obrigatórios." });
   }
@@ -29,7 +28,6 @@ router.get("/", (req, res) => {
   let sql = "SELECT * FROM produtos";
   let params = [];
 
-  // Simples busca por nome
   if (busca) {
     sql += " WHERE nome LIKE ?";
     params.push(`%${busca}%`);

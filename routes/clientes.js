@@ -6,7 +6,6 @@ const db = require("../database/db");
 router.post("/", (req, res) => {
   const { nome, email } = req.body;
 
-  // Validações mínimas
   if (!nome || !email) {
     return res.status(400).json({ error: "Nome e email são obrigatórios." });
   }
